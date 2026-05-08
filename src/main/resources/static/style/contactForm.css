@@ -1,0 +1,169 @@
+/* ------------------------------
+   基本テーマ（ライト）
+------------------------------ */
+:root {
+    --bg: #f5f7fa;
+    --text: #333;
+    --card-bg: #fff;
+    --th-bg: #ecf0f1;
+    --button-bg: #3498db;
+    --button-hover: #2980b9;
+}
+
+/* ------------------------------
+   ダークテーマ
+------------------------------ */
+.dark {
+    --bg: #1e1e1e;
+    --text: #e0e0e0;
+    --card-bg: #2c2c2c;
+    --th-bg: #3a3a3a;
+    --button-bg: #6ab0f3;
+    --button-hover: #4a90d9;
+}
+
+/* ------------------------------
+   全体スタイル
+------------------------------ */
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+    transition: background 0.3s, color 0.3s;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* カード風リスト */
+ul {
+    background: var(--card-bg);
+    padding: 15px 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    width: 60%;
+    margin: 0 auto 25px auto;
+}
+
+/* フォーム */
+form {
+    width: 60%;
+    margin: 0 auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+th {
+    background: var(--th-bg);
+    padding: 12px;
+    text-align: left;
+    width: 30%;
+}
+
+td {
+    padding: 12px;
+}
+
+/* 入力系 */
+textarea,
+input[type="text"],
+input[type="date"],
+input[name="name"],
+input[name="email"] {
+    width: 95%;
+    padding: 8px;
+    border: 1px solid #777;
+    border-radius: 4px;
+    background: var(--card-bg);
+    color: var(--text);
+}
+
+/* ボタン */
+button {
+    display: block;
+    width: 200px;
+    margin: 25px auto 0 auto;
+    padding: 12px;
+    background: var(--button-bg);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: var(--button-hover);
+}
+
+/* ------------------------------
+   トグルスイッチ
+------------------------------ */
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 200px;
+    margin: 0 auto 20px auto;
+    cursor: pointer;
+}
+
+.theme-toggle input {
+    display: none;
+}
+
+.slider {
+    width: 50px;
+    height: 25px;
+    background: #ccc;
+    border-radius: 25px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.slider::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 2.5px;
+    left: 3px;
+    transition: 0.3s;
+}
+
+/* ON状態 */
+input:checked+.slider {
+    background: #4a90d9;
+}
+
+input:checked+.slider::before {
+    transform: translateX(25px);
+}
+
+/* アスタリスク */
+.asterisk {
+    color: red;
+}
+
+.errorMsg {
+    color: red;
+}
+
+.result {
+    width: 60%;
+    margin: 0 auto;
+}

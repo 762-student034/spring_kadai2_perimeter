@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>研修お問い合わせ</title>
+    <link rel="stylesheet" th:href="@{/style/contactForm.css}">
+</head>
+
+<body>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const savedTheme = localStorage.getItem("theme");
+            if (savedTheme === "dark") {
+                document.body.classList.add("dark");
+            }
+        });
+    </script>
+
+    <h1>お問い合わせありがとうございます</h1>
+    <div class="result">
+        <p>以下の内容にて受け付けました</p>
+
+        <table border="1">
+
+            <tr>
+                <th>種別</th>
+                <td>
+                    [[${genre}]]
+                </td>
+            </tr>
+
+            <tr>
+                <th>言語[必須]</th>
+                <td>
+                    <span th:each="lang, stat : ${langList}" th:text="${lang} + ${stat.last ? '' : ', '}"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <th>詳細内容</th>
+                <td>
+                    [[${detail}]]
+                </td>
+            </tr>
+
+            <tr>
+                <th>実施予定日</th>
+                <td>
+                    [[${dueDate}]]
+                </td>
+            </tr>
+
+            <tr>
+                <th>お名前[必須]</th>
+                <td>[[${name}]]</td>
+            </tr>
+
+            <tr>
+                <th>メールアドレス[必須]</th>
+                <td>[[${email}]]</td>
+            </tr>
+        </table>
+    </div>
+
+    <h1>資料はこちら</h1>
+    <ul>
+        <li th:if="${#lists.contains(langList, 'Java')}"><a href="/training/Java">Java</a></li>
+        <li th:if="${#lists.contains(langList, 'PHP')}"><a href="/training/PHP">PHP</a></li>
+        <li th:if="${#lists.contains(langList, 'Python')}"><a href="/training/Python">Python</a></li>
+    </ul>
+
+    </ul>
+</body>
+
+</html>

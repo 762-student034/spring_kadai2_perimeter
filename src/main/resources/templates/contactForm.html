@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/style/contactForm.css}">
+    <title>お問い合わせ</title>
+</head>
+
+<body th:classappend="${theme} == 'dark' ? 'dark' : ''">
+    <script th:src="@{/scripts/darkThemeToggle.js}" defer></script>
+
+    <label class="theme-toggle">
+        <input type="checkbox" id="themeSwitch">
+        <span class="slider"></span>
+        ダークモード
+    </label>
+
+    <h1>研修お問い合わせ</h1>
+    <ul>
+        <li>言語は必須です</li>
+        <li>実施予定日は翌日以降を選択してください</li>
+        <li>名前は20字以内で入力してください</li>
+        <li>名前は必須です</li>
+    </ul>
+
+    <ul class="errorMsg" th:if="${errorList != null}">
+        <li th:each="msg : ${errorList}" th:text="${msg}"></li>
+    </ul>
+
+
+
+
+    <form th:action="@{/contact}" method="post">
+        <table border="1">
+
+            <tr>
+                <th>種別</th>
+                <td>
+                    <input type="radio" checked name="genre" value="資料請求" >資料請求<br>
+
+                    <input type="radio" name="genre" value="見積り依頼">見積り依頼
+                </td>
+            </tr>
+
+            <tr>
+                <th>言語[必須]<span class="asterisk">*</span>
+                </th>
+                <td>
+                    <input type="checkbox" name="langList" value="Java"
+                        th:checked="${form != null and form.langList != null and #arrays.contains(form.langList, 'Java')}">Java研修<br>
+
+                    <input type="checkbox" name="langList" value="PHP"
+                        th:checked="${form != null and form.langList != null and #arrays.contains(form.langList, 'PHP')}">PHP研修<br>
+
+                    <input type="checkbox" name="langList" value="Python"
+                        th:checked="${form != null and form.langList != null and #arrays.contains(form.langList, 'Python')}">Python研修
+
+                </td>
+            </tr>
+
+            <tr>
+                <th>詳細内容</th>
+                <td>
+                    <textarea name="detail" placeholder="詳細を入力してください" th:text="${form != null ? form.detail : ''}"></textarea>
+                </td>
+            </tr>
+
+            <tr>
+                <th>実施予定日</th>
+                <td>
+                    <input type="date" name="dueDate" th:value="${form != null ? form.dueDate : ''}">
+                </td>
+            </tr>
+
+            <tr>
+                <th>お名前[必須]<span class="asterisk">*</span>
+                </th>
+                <td>
+                    <!-- <input name="name" th:value="${form != null ? form.name : ''}" placeholder="名前 太郎" required /> -->
+                    <input name="name" placeholder="名前 太郎" th:value="${form.name}" >
+
+                </td>
+            </tr>
+
+            <tr>
+                <th>メールアドレス[必須]<span class="asterisk">*</span>
+                </th>
+                <td>
+                    <!-- <input name="email" th:value="${form != null ? form.email : ''}" placeholder="example@email.com"
+                        required /> -->
+                    <input name="email" placeholder="example@example.com" th:value="${form.email}" >
+                </td>
+
+            </tr>
+        </table>
+        <button>送信</button>
+    </form>
+</body>
+
+</html>

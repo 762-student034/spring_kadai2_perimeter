@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>研修詳細</title>
+</head>
+
+<body>
+<div th:if="${lang} == 'Java'">
+    <h1>Java研修</h1>
+    <p>大規模開発でオールランドに活躍できるエンジニアを育成します</p>
+</div>
+
+<div th:if="${lang} == 'PHP'">
+    <h1>PHP研修</h1>
+    <p>Webアプリケーションに特化して活躍できるエンジニアを育成します</p>
+</div>
+
+<div th:if="${lang} == 'Python'">
+    <h1>Python研修</h1>
+    <p>AI開発やデータ分析の領域で活躍できエンジニアを育成します</p>
+</div>
+
+</body>
+
+</html>
