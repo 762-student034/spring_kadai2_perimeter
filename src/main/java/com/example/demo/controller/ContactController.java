@@ -1,6 +1,5 @@
 package com.example.demo.controller;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Controller;
@@ -37,20 +36,6 @@ public class ContactController {
 			model.addAttribute("form", form);
 			return "contactForm";
 		}
-
-		List<String> materialLinks = new ArrayList<>();
-
-		if (form.getLangList() != null) {
-			for (String lang : form.getLangList()) {
-				materialLinks.add("/training/" + lang);
-			}
-		}
-
-		model.addAttribute("materialLinks", materialLinks);
-
-		//        System.out.println("name = " + form.name);
-		//        System.out.println("email = " + form.email);
-		//        System.out.println("langList = " + Arrays.toString(form.langList));
 
 		model.addAttribute("genre", form.getGenre());
 		model.addAttribute("langList", form.getLangList());
